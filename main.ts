@@ -1,6 +1,11 @@
 // One Line to Your Younger Self — make.fun entry.
 // Reads the single line from one-line.txt and writes it to
-// /output/entry.txt, where the sealed scorer reads it (1-200 chars).
+// /output/entry.txt, where the sealed scorer reads it.
+// Gate (competition.yaml / RULES.txt): /output/entry.txt must be UTF-8
+// text of 1-200 characters, not only whitespace, a single line. The
+// trailing newline below is the file's line terminator; the scorer
+// reads the line itself, and the read-back check below verifies the
+// written line matches one-line.txt exactly after trimming.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
